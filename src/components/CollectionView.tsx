@@ -183,10 +183,6 @@ export default function CollectionView() {
               if (i === indexRef.current) navigate(`/item/${g.slug}`)
               else goTo(i)
             }}
-            onPointerEnter={() => {
-              if (i === indexRef.current) document.body.classList.add('custom-cursor')
-            }}
-            onPointerLeave={() => document.body.classList.remove('custom-cursor')}
           >
             <div className="garment-inner" style={{ animationDelay: `${(i % 7) * 0.8}s` }}>
               <img src={g.img} alt={`${g.title.join(' ')} — ${g.color}`} draggable={false} />

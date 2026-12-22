@@ -20,25 +20,33 @@ export default function Cursor() {
       raf = requestAnimationFrame(tick)
     }
 
+    // The native cursor is hidden only while the ring is actually showing, so the
+    // pointer can never disappear on views without a ring target.
+    const setRing = (on: boolean) => {
+      el.dataset.on = on ? '1' : '0'
+      document.body.classList.toggle('custom-cursor', on)
+    }
+
     const onMove = (e: PointerEvent) => {
       tx = e.clientX
       ty = e.clientY
       const over = (e.target as HTMLElement | null)?.closest?.('[data-cursor="ring"]')
-      el.dataset.on = over ? '1' : '0'
+      setRing(Boolean(over))
     }
-    const onLeave = () => {
-      el.dataset.on = '0'
-    }
+    const onLeave = () => setRing(false)
 
     window.addEventListener('pointermove', onMove)
     window.addEventListener('pointerdown', onMove)
     window.addEventListener('pointerleave', onLeave)
+    window.addEventListener('blur', onLeave)
     raf = requestAnimationFrame(tick)
     return () => {
       cancelAnimationFrame(raf)
+      setRing(false)
       window.removeEventListener('pointermove', onMove)
       window.removeEventListener('pointerdown', onMove)
       window.removeEventListener('pointerleave', onLeave)
+      window.removeEventListener('blur', onLeave)
     }
   }, [])
 
